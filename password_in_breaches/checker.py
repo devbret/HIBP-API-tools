@@ -1,10 +1,6 @@
-import hashlib
-from getpass import getpass
-
 import requests
 
-def hash_password(password):
-    return hashlib.sha1(password.encode("utf-8"), usedforsecurity=False).hexdigest().upper()
+from .hashing import hash_password
 
 def check_password(password):
     sha1password = hash_password(password)
@@ -23,7 +19,3 @@ def check_password(password):
             return
 
     print("Your password has not appeared in any breach.")
-
-if __name__ == "__main__":
-    password = getpass("Enter the password to check: ")
-    check_password(password)
