@@ -4,7 +4,7 @@ A comprehensive command-line toolkit for interacting with the Have I Been Pwned 
 
 ## Application Overview
 
-This repo bundles eight scripts each targeting a distinct HIBP endpoint. Most scripts require a personal HIBP API key and the project is designed to run in a standard Python virtual environment on Linux, with dependencies managed through a `requirements.txt` file.
+This repo bundles eight scripts each targeting a distinct HIBP endpoint. Every script lives in its own subdirectory as a small Python package, alongside a shared `hibp` package which handles configuration, HTTP requests and retries. Most scripts require a personal HIBP API key and the project is designed to run in a standard Python virtual environment on Linux, with dependencies managed through a `requirements.txt` file.
 
 The toolkit emphasizes reliability and automation. This makes it suitable not just for interactive checks but for repeatable workflows designed to identify exposed credentials and compromised assets across emails, domains and passwords.
 
@@ -36,7 +36,7 @@ Below are instructions for installing and running this application on a Linux ma
 
 7. Install the needed dependencies: `pip install -r requirements.txt`
 
-8. Run a Python script with the appropriate command: `python3 breach_watch.py`
+8. Run a Python script from the repo's root directory with the appropriate command: `python3 -m breach_watch`
 
 9. The results will be returned to you in your terminal
 
